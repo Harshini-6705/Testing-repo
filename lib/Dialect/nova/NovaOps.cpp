@@ -419,6 +419,19 @@ LogicalResult AddOp::inferReturnTypes(
       context, loc, operands, attributes, properties, regions, inferredReturnTypes);
 }
 
+// GenericOp
+
+LogicalResult GenericOp::verify() { return verifyBinaryOp(*this); }
+
+LogicalResult GenericOp::inferReturnTypes(
+    MLIRContext *context, std::optional<Location> loc, ValueRange operands,
+    DictionaryAttr attributes, OpaqueProperties properties,
+    RegionRange regions, llvm::SmallVectorImpl<Type> &inferredReturnTypes)
+{
+  return BinaryTypePromotionReturnType(
+      context, loc, operands, attributes, properties, regions, inferredReturnTypes);
+}
+
 
 // SubOp
 

@@ -826,6 +826,13 @@ def Nova_XorOp : Nova_BinaryOp<"xor", [Commutative]> {
   }];
 }
 
+def Nova_GenericOp : Nova_BinaryOp<"generic_op", []> {
+  let summary = "A generic binary elementwise tensor operation";
+  let description = [{
+    A generic operation that can be fused.
+  }];
+}
+
 def Nova_NotOp : Nova_UnaryOp<"not", [Commutative,InferTypeOpInterface]> {
   let summary = "Elementwise logical XOR";
   let description = [{
